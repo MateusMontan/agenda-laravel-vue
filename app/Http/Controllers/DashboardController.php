@@ -48,6 +48,26 @@ class DashboardController extends Controller
             ];
         });
 
+        // Próximo atendimento marcado (hoje ou nos dias seguintes).
+        $proximo = Agendamento::query()
+            ->with(['cliente:id,nome,telefone', 'servico:id,nome,duracao_minutos'])
+            ->where('status', StatusAgendamento::Agendado->value)
+            ->where('inicio', '>', $agora)
+            ->orderBy('inicio')
+            ->first();
+
+        // Faturamento do mês por serviço (só concluídos): uma consulta agrupada, sem N+1.
+        $porServico = Agendamento::query()
+            ->join('servicos', 'servicos.id', '=', 'agendamentos.servico_id')
+            ->where('agendamentos.status', StatusAgendamento::Concluido->value)
+            ->whereBetween('agendamentos.inicio', [$agora->startOfMonth(), $agora->endOfMonth()])
+            ->groupBy('servicos.id', 'servicos.nome')
+            ->selectRaw('servicos.id as id, servicos.nome as nome, count(*) as atendimentos, sum(agendamentos.preco_centavos) as total_centavos')
+            ->orderByDesc('total_centavos')
+            ->orderBy('servicos.nome')
+            ->get();
+        $totalPorServico = (int) $porServico->sum('total_centavos');
+
         return Inertia::render('Dashboard', [
             'indicadores' => [
                 'hoje' => $deHoje->filter(fn (Agendamento $a) => $a->status->ocupaHorario())->count(),
@@ -59,6 +79,17 @@ class DashboardController extends Controller
             'semana' => $semana,
             'deHoje' => AgendamentoResource::collection($deHoje)->resolve(),
             'agora' => $agora->format('Y-m-d\TH:i:s'),
+            'proximoCliente' => $proximo ? [
+                ...AgendamentoResource::make($proximo)->resolve(),
+                'em_minutos' => (int) $agora->diffInMinutes($proximo->inicio),
+            ] : null,
+            'receitaPorServico' => $porServico->map(fn ($linha) => [
+                'id' => (int) $linha->id,
+                'nome' => $linha->nome,
+                'atendimentos' => (int) $linha->atendimentos,
+                'total_centavos' => (int) $linha->total_centavos,
+                'percentual' => $totalPorServico > 0 ? (int) round($linha->total_centavos / $totalPorServico * 100) : 0,
+            ])->values()->all(),
         ]);
     }
 }

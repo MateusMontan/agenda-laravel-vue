@@ -4,79 +4,83 @@
 
 body,
 html {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
 @layer base {
     :root {
+        /* Cor da marca: framboesa. Fica longe do azul (agendado), verde (concluído) e âmbar (faltou) dos status. */
         --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
+        --foreground: 335 20% 8%;
         --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
+        --card-foreground: 335 20% 8%;
         --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 92.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 92.8%;
-        --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
+        --popover-foreground: 335 20% 8%;
+        --primary: 335 72% 36%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 335 14% 94%;
+        --secondary-foreground: 335 30% 14%;
+        --muted: 335 12% 96%;
+        --muted-foreground: 335 8% 37%;
+        --accent: 335 38% 94%;
+        --accent-foreground: 335 62% 22%;
+        --destructive: 0 72% 42%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 335 10% 89%;
+        --input: 335 6% 58%;
+        --ring: 335 72% 40%;
+        /* Cores de serviço (linha do tempo e faturamento) */
+        --chart-1: 335 72% 40%;
+        --chart-2: 218 70% 42%;
+        --chart-3: 172 80% 24%;
+        --chart-4: 28 90% 34%;
+        --chart-5: 84 55% 26%;
         --radius: 0.5rem;
-        --sidebar-background: 0 0% 98%;
-        --sidebar-foreground: 240 5.3% 26.1%;
-        --sidebar-primary: 0 0% 10%;
-        --sidebar-primary-foreground: 0 0% 98%;
-        --sidebar-accent: 0 0% 94%;
-        --sidebar-accent-foreground: 0 0% 30%;
-        --sidebar-border: 0 0% 91%;
-        --sidebar-ring: 217.2 91.2% 59.8%;
+        --sidebar-background: 335 24% 97%;
+        --sidebar-foreground: 335 12% 24%;
+        --sidebar-primary: 335 72% 36%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 335 40% 92%;
+        --sidebar-accent-foreground: 335 64% 22%;
+        --sidebar-border: 335 14% 89%;
+        --sidebar-ring: 335 72% 40%;
     }
 
     .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 6.9%;
-        --muted-foreground: 0 0% 63.9%;
-        --accent: 0 0% 14.9%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 84% 60%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
-        --sidebar-background: 0 0% 7%;
-        --sidebar-foreground: 0 0% 95.9%;
-        --sidebar-primary: 360, 100%, 100%;
-        --sidebar-primary-foreground: 0 0% 100%;
-        --sidebar-accent: 0 0% 15.9%;
-        --sidebar-accent-foreground: 240 4.8% 95.9%;
-        --sidebar-border: 0 0% 15.9%;
-        --sidebar-ring: 217.2 91.2% 59.8%;
+        color-scheme: dark;
+        --background: 335 14% 5%;
+        --foreground: 335 14% 96%;
+        --card: 335 14% 7%;
+        --card-foreground: 335 14% 96%;
+        --popover: 335 14% 7%;
+        --popover-foreground: 335 14% 96%;
+        --primary: 335 86% 68%;
+        --primary-foreground: 335 60% 9%;
+        --secondary: 335 12% 15%;
+        --secondary-foreground: 335 14% 96%;
+        --muted: 335 12% 11%;
+        --muted-foreground: 335 8% 70%;
+        --accent: 335 28% 17%;
+        --accent-foreground: 335 80% 90%;
+        --destructive: 0 68% 54%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 335 10% 18%;
+        --input: 335 6% 44%;
+        --ring: 335 86% 68%;
+        --chart-1: 335 86% 68%;
+        --chart-2: 212 90% 68%;
+        --chart-3: 168 62% 50%;
+        --chart-4: 34 92% 60%;
+        --chart-5: 82 56% 56%;
+        --sidebar-background: 335 16% 7%;
+        --sidebar-foreground: 335 12% 92%;
+        --sidebar-primary: 335 86% 68%;
+        --sidebar-primary-foreground: 335 60% 9%;
+        --sidebar-accent: 335 26% 16%;
+        --sidebar-accent-foreground: 335 80% 92%;
+        --sidebar-border: 335 10% 17%;
+        --sidebar-ring: 335 86% 68%;
     }
 }
 
