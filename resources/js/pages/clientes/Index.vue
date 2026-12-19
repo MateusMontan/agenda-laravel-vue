@@ -106,7 +106,7 @@ function excluir() {
             <nav v-if="clientes.last_page > 1" class="flex flex-wrap items-center justify-center gap-1" aria-label="Páginas">
                 <template v-for="link in clientes.links" :key="link.label">
                     <Button v-if="link.url" :variant="link.active ? 'default' : 'ghost'" size="sm" as-child>
-                        <Link :href="link.url" preserve-scroll v-html="link.label" />
+                        <Link :href="link.url" preserve-scroll><span v-html="link.label" /></Link>
                     </Button>
                     <span v-else class="px-2 text-sm text-muted-foreground" v-html="link.label" />
                 </template>
