@@ -4,6 +4,11 @@ Sistema de agendamento para barbearias, salões e clínicas, com um profissional
 
 ![Painel](docs/prints/painel.png)
 
+## Proposta e documentação
+
+- [Slide de proposta (PDF)](propostas/slide-proposta.pdf): resumo de uma página para apresentar ao cliente.
+- [Documento "como funciona" (PDF)](propostas/documento-como-funciona.pdf): explicação detalhada do que o projeto faz, como funciona e o que o cliente precisa fornecer.
+
 ## Funcionalidades
 
 - **Agenda em linha do tempo, por dia ou por semana:** alternância Dia/Semana (a visão fica na URL: `?visao=semana&dia=2026-12-18`), navegação por dia ou semana, linha do horário atual, cor por serviço e ícone por situação (a cor nunca é a única pista). Clique em um horário livre para marcar, e em um agendamento para ver os detalhes. Dias sem atendimento aparecem hachurados. Em telas pequenas a agenda abre no dia e a semana rola dentro do próprio quadro. Resumo com faturamento previsto e ocupação.
